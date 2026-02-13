@@ -32,8 +32,12 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->index();
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
+            $table->longText('payload')->nullable();
+            $table->integer('last_activity')->nullable()->index();
+            $table->string('token')->unique()->nullable();
+            $table->timestamp('expires_at')->nullable();
+            $table->string('status')->default('active');
+            $table->timestamps();
         });
     }
 
