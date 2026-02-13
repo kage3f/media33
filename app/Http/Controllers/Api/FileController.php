@@ -63,7 +63,6 @@ class FileController extends Controller
         return Storage::download($file->file_path, $file->file_name);
     }
 
-    use App\Jobs\AssembleFileChunks;
 
     public function uploadChunk(Request $request)
     {

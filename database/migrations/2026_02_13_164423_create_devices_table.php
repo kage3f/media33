@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('session_id');
             $table->foreign('session_id')->references('id')->on('sessions')->onDelete('cascade');
             $table->string('device_token')->unique();
+            $table->string('device_name')->nullable();
+            $table->string('device_type')->nullable(); // 'desktop' or 'mobile'
             $table->timestamp('last_connected_at')->nullable();
             $table->timestamps();
         });

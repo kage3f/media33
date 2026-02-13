@@ -47,6 +47,9 @@ class AssembleFileChunks implements ShouldQueue
             }
         }
 
+        // Garante que o diretório de destino existe
+        Storage::makeDirectory(dirname($finalPath));
+
         // Abre arquivo final para escrita
         $finalHandle = fopen(Storage::path($finalPath), 'wb');
 

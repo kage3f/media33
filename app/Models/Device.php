@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Device extends Model
 {
-    protected $fillable = ['session_id', 'device_token', 'last_connected_at'];
+    protected $fillable = ['session_id', 'device_token', 'device_name', 'device_type', 'last_connected_at'];
 
     protected $casts = [
         'last_connected_at' => 'datetime',

@@ -11,14 +11,9 @@ use Carbon\Carbon;
 
 class DeviceController extends Controller
 {
-    public function join(Request $request, $sessionId)
+    public function join(Request $request, $name)
     {
-        $request->validate([
-            'token' => 'required|string',
-        ]);
-
-        $session = Session::where('id', $sessionId)
-            ->where('token', $request->token)
+        $session = Session::where('name', $name)
             ->where('status', 'active')
             ->where('expires_at', '>', Carbon::now())
             ->first();
@@ -31,6 +26,8 @@ class DeviceController extends Controller
         $device = Device::create([
             'session_id' => $session->id,
             'device_token' => $deviceToken,
+            'device_name' => $request->input('device_name'),
+            'device_type' => $request->input('device_type'),
             'last_connected_at' => Carbon::now(),
         ]);
 
@@ -38,5 +35,24 @@ class DeviceController extends Controller
             'device_token' => $deviceToken,
             'session_id' => $session->id,
         ]);
+    }
+
+    public function index(Request $request)
+    {
+        $deviceToken = $request->header('X-Device-Token') ?? $request->query('device_token');
+        if (!$deviceToken) {
+            return response()->json(['message' => 'Device token missing'], 401);
+        }
+
+        $currentDevice = Device::where('device_token', $deviceToken)->first();
+        if (!$currentDevice) {
+            return response()->json(['message' => 'Invalid device'], 401);
+        }
+
+        $devices = Device::where('session_id', $currentDevice->session_id)
+            ->where('last_connected_at', '>', Carbon::now()->subMinutes(60)) // Active in last hour
+            ->get();
+
+        return response()->json($devices);
     }
 }

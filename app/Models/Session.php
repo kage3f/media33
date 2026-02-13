@@ -21,7 +21,8 @@ class Session extends Model
         'ip_address',
         'user_agent',
         'payload',
-        'last_activity'
+        'last_activity',
+        'name'
     ];
 
     protected $casts = [

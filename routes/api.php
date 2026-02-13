@@ -11,6 +11,7 @@ Route::middleware('auth:sanctum')->group(function () {
     //
 });
 
+Route::get('/devices', [DeviceController::class, 'index']);
 Route::get('/files', [FileController::class, 'index']);
 Route::get('/files/{file}/download', [FileController::class, 'download']);
 Route::post('/files/chunk', [FileController::class, 'uploadChunk']);

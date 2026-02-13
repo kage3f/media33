@@ -36,6 +36,7 @@ return new class extends Migration
             $table->integer('last_activity')->nullable()->index();
             $table->string('token')->unique()->nullable();
             $table->timestamp('expires_at')->nullable();
+            $table->string('name')->unique()->nullable();
             $table->string('status')->default('active');
             $table->timestamps();
         });

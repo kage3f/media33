@@ -8,26 +8,20 @@ use Illuminate\Http\Request;
 
 class JoinController extends Controller
 {
-    public function show(Request $request, $sessionId)
+    public function show(Request $request, $name)
     {
-        $token = $request->query('token');
-        if (!$token) {
-            abort(404);
-        }
-
-        $session = Session::where('id', $sessionId)
-            ->where('token', $token)
+        $session = Session::where('name', $name)
             ->where('status', 'active')
             ->where('expires_at', '>', Carbon::now())
             ->first();
 
         if (!$session) {
-            abort(404, 'Sessão inválida ou expirada');
+            abort(404, 'Server not found or expired.');
         }
 
         return view('join', [
-            'sessionId' => $sessionId,
-            'token' => $token,
+            'name' => $name,
+            'token' => $session->token,
         ]);
     }
 }
